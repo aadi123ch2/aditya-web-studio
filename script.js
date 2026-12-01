@@ -1,86 +1,36 @@
 
-// ====================================
-// ADITYA WEB STUDIO - CONFIGURATION
-// ====================================
-
-// Replace these with your actual details.
-const BUSINESS_EMAIL = "chandraadirya2311@gmail.com";
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
-
-// Mobile navigation
-const menuToggle = document.getElementById("menuToggle");
+const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("active");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.textContent = isOpen ? "✕" : "☰";
+menuBtn.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("active");
+  menuBtn.setAttribute("aria-expanded", String(open));
 });
 
-// Close mobile menu after clicking a link
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
   });
 });
 
-// Automatically update copyright year
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-// Display email
-document.getElementById("emailDisplay").textContent =
-  BUSINESS_EMAIL;
-
-// WhatsApp button
-const whatsappButton = document.getElementById("whatsappButton");
-
-if (/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
-  whatsappButton.href =
-    "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(
-      "Hello Aditya Web Studio! I want to discuss a project."
-    );
-} else {
-  whatsappButton.hidden = true;
-}
-
-// Contact form
-const contactForm = document.getElementById("contactForm");
-
-contactForm.addEventListener("submit", function(event) {
+document.getElementById("admissionForm").addEventListener("submit", event => {
   event.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const service = document.getElementById("service").value;
-  const message = document.getElementById("message").value.trim();
+  const name = document.getElementById("studentName").value.trim();
+  const phone = document.getElementById("studentPhone").value.trim();
+  const course = document.getElementById("studentCourse").value;
 
-  if (!name || !email || !service || !message) {
-    alert("Please fill in all the fields.");
+  if (!name || !phone || !course) {
+    alert("Please complete the required fields.");
     return;
   }
 
-  if (BUSINESS_EMAIL === "YOUR_EMAIL@example.com") {
-    alert("Please configure your business email in script.js first.");
+  if (!/^[0-9+\-\s()]{7,20}$/.test(phone)) {
+    alert("Please enter a valid phone number.");
     return;
   }
 
-  const subject = encodeURIComponent(
-    "New Project Enquiry - " + service
-  );
-
-  const body = encodeURIComponent(
-    "Name: " + name +
-    "\nEmail: " + email +
-    "\nService: " + service +
-    "\nProject Details: " + message
-  );
-
-  window.location.href =
-    "mailto:" + BUSINESS_EMAIL +
-    "?subject=" + subject +
-    "&body=" + body;
+  alert("Demo enquiry successful! No information was sent or saved.");
+  event.target.reset();
 });
